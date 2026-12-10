@@ -127,9 +127,14 @@
     gap: 16px;
   }
 
-  /* Анонс-бейдж в шапке (например, "Премьера: трейлер...") — центрируется
-     сам, между .brand-group и .nav-right, благодаря justify-content:
-     space-between на родителе .topnav. */
+  /* Центральная группа шапки: бейдж премьеры + кнопка Telegram рядом */
+  .nav-center {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* Анонс-бейдж в шапке (например, "Премьера: трейлер...") */
   .nav-announce {
     display: flex;
     align-items: center;
@@ -151,6 +156,40 @@
     width: 13px;
     height: 13px;
     flex: 0 0 auto;
+  }
+
+  /* Кнопка Telegram теперь живёт в шапке, рядом с бейджем премьеры.
+     Стили прежние (голубая таблетка), чуть компактнее под высоту шапки.
+     Правила объявлены ПОСЛЕ .topnav a:not(.brand) — иначе тот перебивал
+     бы белый цвет текста на hover. */
+  .topnav .nav-telegram,
+  .topnav .nav-telegram:hover {
+    color: #fff;
+  }
+  .nav-telegram {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #29a9eb;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(41,169,235,0.35);
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+  .nav-telegram svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+  }
+  .nav-telegram:hover {
+    background: #1e94d2;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(41,169,235,0.45);
   }
 
   .topnav ul {
@@ -238,9 +277,6 @@
   .mobile-menu a:last-child { border-bottom: none; }
 
   /* ===== Hero bento-сетка ===== */
-  /* Видим только скринридерам и поисковым роботам — не влияет на вёрстку.
-     Используется для h1 на главной, т.к. видимый заголовок "КНИГИ" в
-     .hero-big-word — оформительский, без ключевых слов и имени автора. */
   .sr-only {
     position: absolute;
     width: 1px; height: 1px;
@@ -291,7 +327,6 @@
     cursor: pointer;
     transition: transform 0.15s, box-shadow 0.15s;
   }
-  /* Картинка hero — настоящий <img> (его подставляет сервер), а не CSS-фон */
   .hero-bg-pic { position: absolute; inset: 0; display: block; }
   .hero-bg { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
   .hero-main:hover {
@@ -303,12 +338,6 @@
     outline-offset: 3px;
   }
 
-  /* Подсказка "Жми, чтобы читать" в правом нижнем углу квадрата —
-     единственная видимая текстовая подсказка о том, что квадрат кликабелен
-     и ведёт читать книгу (раньше это было понятно только по aria-label,
-     невидимому обычным посетителям). Затемнение снизу уже задано в
-     .hero-main::after — светлый текст читается поверх любой обложки без
-     отдельной настройки под каждую картинку. */
   .hero-read-hint {
     position: absolute;
     z-index: 2;
@@ -325,7 +354,6 @@
   }
 
   .hero-main::after {
-    /* затемнение снизу — чтобы белое "КНИГИ" уверенно читалось на цветной картинке */
     content: "";
     position: absolute;
     inset: 0;
@@ -341,11 +369,11 @@
     letter-spacing: 1px;
     text-transform: uppercase;
     text-shadow:
-      0 -1px 0 rgba(255,255,255,0.5),   /* блик сверху — выпуклость */
+      0 -1px 0 rgba(255,255,255,0.5),
       0 1px 0 rgba(20,14,8,0.45),
       0 2px 0 rgba(20,14,8,0.4),
-      0 3px 1px rgba(20,14,8,0.35),     /* "толщина" буквы */
-      0 5px 10px rgba(20,14,8,0.3);     /* мягкая тень под буквой */
+      0 3px 1px rgba(20,14,8,0.35),
+      0 5px 10px rgba(20,14,8,0.3);
   }
 
   .author-label span {
@@ -369,15 +397,42 @@
     color: #fff8ec;
     letter-spacing: -1px;
     text-shadow:
-      0 -2px 0 rgba(255,255,255,0.35),  /* блик сверху — выпуклость */
+      0 -2px 0 rgba(255,255,255,0.35),
       0 2px 0 rgba(20,14,8,0.35),
       0 4px 0 rgba(20,14,8,0.3),
-      0 6px 2px rgba(20,14,8,0.28),     /* "толщина" буквы */
-      0 10px 20px rgba(0,0,0,0.4);      /* мягкая тень под буквой */
+      0 6px 2px rgba(20,14,8,0.28),
+      0 10px 20px rgba(0,0,0,0.4);
   }
 
-  /* Заголовок посередине панели — анонс книги "Тёмный Восход",
-     тот же шрифт и объёмная тень, что у .hero-big-word, но по центру. */
+  /* КНИГИ как кнопка: белые буквы на фирменном оранжевом (var(--amber)).
+     Объёмная тень букв здесь не нужна — на залитом фоне работает мягкая
+     тень самой кнопки и лёгкий сдвиг на hover. */
+  .hero-big-word.hero-button {
+    display: inline-block;
+    width: fit-content;
+    background: var(--amber);
+    color: #fff8ec;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 26px;
+    cursor: pointer;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .hero-big-word.hero-button:hover {
+    background: #c05f2a;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.4);
+  }
+  .hero-big-word.hero-button:active {
+    transform: translateY(0);
+  }
+  .hero-big-word.hero-button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
   .hero-mid-word {
     position: relative;
     z-index: 2;
@@ -395,8 +450,6 @@
       0 10px 20px rgba(0,0,0,0.4);
   }
 
-  /* Маленькая подпись над центральным словом — тот же размер шрифта,
-     что у "Азат Туктаров" (.author-label), но по центру панели. */
   .hero-mid-label {
     position: relative;
     z-index: 2;
@@ -417,14 +470,6 @@
     color: #fff8ec;
   }
 
-  /* ===== Варианты оформления текста для разных фоновых фото =====
-     Класс ставится из JS (setRandomHeroBackground) в зависимости от того,
-     какая картинка подгрузилась случайным образом. */
-
-  /* Белый текст — для тёмных/цветных фото-фонов
-     (blue-drops, book, drops, neon-drops, girl, face).
-     Выпуклая тень уже задана как базовая в .author-label / .hero-big-word —
-     здесь только меняем цвет. */
   .hero-main.style-white-text .author-label {
     color: #fff8ec;
   }
@@ -432,9 +477,6 @@
     color: rgba(255,248,236,0.78);
   }
 
-  /* Доп. дальняя мягкая тень — эффект парения над светлым фото
-     (hang — рука с буквой "А"). Выпуклость уже базовая, здесь только
-     добавляем тень подальше, поверх базовой. */
   .hero-main.style-floating .author-label,
   .hero-main.style-floating .hero-big-word,
   .hero-main.style-floating .hero-mid-word {
@@ -444,7 +486,7 @@
       0 2px 0 rgba(20,14,8,0.45),
       0 3px 1px rgba(20,14,8,0.4),
       0 6px 10px rgba(20,14,8,0.35),
-      0 16px 32px rgba(20,14,8,0.4);      /* доп. дальняя тень — парение над фото */
+      0 16px 32px rgba(20,14,8,0.4);
   }
   .hero-main.style-floating .author-label span {
     text-shadow:
@@ -554,16 +596,9 @@
   }
   .book-card .book-cover img { width: 60%; opacity: 0.9; }
 
-  /* Вариант карточки с фотообложкой (например, "Тёмный Восход") —
-     случайное фото на каждую загрузку, название и автор написаны
-     прямо на обложке, как у настоящей книги */
   .book-card.photo-cover .book-cover {
     position: relative;
-    height: 100%;       /* заполняет всю высоту карточки, растянутой сеткой
-                           под соседей (например, карточку без фото, у которой
-                           название/автор идут отдельным текстом под обложкой
-                           и потому она выше) — иначе снизу проступал тёмный
-                           фон самой карточки там, где фото уже закончилось */
+    height: 100%;
     background-size: cover;
     background-position: center;
     align-items: stretch;
@@ -603,67 +638,6 @@
   }
   .book-card.photo-cover { padding: 0; overflow: hidden; }
 
-  /* ===== Обратный отсчёт до премьеры "Чистория" ===== */
-  .countdown-wrap {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 0 32px;
-  }
-
-  .countdown-card {
-    padding: 26px 28px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-  }
-
-  /* Крупная контрастная кнопка Telegram — основной CTA блока с таймером,
-     в отличие от мелкой иконки в общем ряду соцсетей шапки. */
-  .countdown-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .countdown-cta-telegram {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    background: #29a9eb;
-    color: #fff;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
-    padding: 12px 22px;
-    border-radius: 999px;
-    white-space: nowrap;
-    box-shadow: 0 6px 18px rgba(41,169,235,0.35);
-    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-  }
-  .countdown-cta-telegram svg {
-    width: 18px;
-    height: 18px;
-    flex: 0 0 auto;
-  }
-  .countdown-cta-telegram:hover {
-    background: #1e94d2;
-    transform: translateY(-1px);
-    box-shadow: 0 8px 22px rgba(41,169,235,0.45);
-  }
-
-  @media (max-width: 600px) {
-    .countdown-wrap { padding: 0 16px; }
-    .countdown-card { padding: 20px; }
-    .countdown-actions { width: 100%; }
-    .countdown-cta-telegram { flex: 1 1 auto; justify-content: center; }
-  }
-
-  /* Тема "cover-cool" — слегка другой оттенок заголовка, для отличия от
-     стандартной белой обложки (используется для "Чистория"). Цвет автора
-     не переопределяем — у него теперь универсальная обводка для любого фона. */
   .book-card.photo-cover.cover-cool .cover-title {
     color: #eaf1f5;
   }
@@ -683,6 +657,73 @@
     font-size: 15px;
   }
 
+  /* ===== Шторка: обложка уезжает вверх, под ней каталог книг ===== */
+  .hero-stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: 0 10px 32px rgba(74,42,22,0.18);
+  }
+  .hero-slide {
+    position: relative;
+    z-index: 2;
+    transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+    will-change: transform;
+  }
+  .hero-stage.open .hero-slide {
+    transform: translateY(-105%); /* запас 5%, чтобы тень карточки не маячила на краю */
+  }
+  .books-underlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    /* Пока шторка закрыта — слой со книгами недоступен и для фокуса с клавиатуры */
+    visibility: hidden;
+    transition: visibility 0s linear 0.8s;
+  }
+  .hero-stage.open .books-underlay {
+    visibility: visible;
+    transition: none;
+  }
+  /* Липкая полоса под закладку возврата: даже при прокрутке каталога
+     до самого конца закладка остаётся у верхнего края панели */
+  .underlay-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 32px 4px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .bookmark-tab {
+    background: var(--gold);
+    color: #1f1b29;
+    border: 2px solid #1f1b29;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    transition: background 0.15s, transform 0.15s;
+  }
+  .bookmark-tab:hover {
+    background: #dcb535;
+    transform: translateY(-1px);
+  }
+  .bookmark-tab:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .books-underlay .catalog {
+    padding-bottom: 60px;
+  }
+
   /* ===== Адаптив ===== */
   @media (max-width: 860px) {
     .topnav ul { display: none; }
@@ -700,6 +741,8 @@
     .hero-read-hint { right: 12px; bottom: 10px; font-size: 10px; }
     .hero-wrap { padding: 18px 16px 40px; }
     .catalog { padding: 10px 16px 60px; }
+    .underlay-topbar { padding: 10px 16px 4px; }
+    .nav-telegram { padding: 7px 14px; font-size: 13px; }
   }
   /* ===== Футер ===== */
   .site-footer {
@@ -830,10 +873,17 @@
         </a>
       </div>
     </div>
-    <a class="nav-announce" id="navAnnounce" href="./chistoriya.html">
-      <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8l6 4-6 4Z"/></svg>
-      <span id="navAnnounceText">Премьера: трейлер «Чистория»</span>
-    </a>
+    <!-- Бейдж премьеры и кнопка Telegram стоят рядом в центре шапки -->
+    <div class="nav-center">
+      <a class="nav-announce" id="navAnnounce" href="./chistoriya.html">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8l6 4-6 4Z"/></svg>
+        <span id="navAnnounceText">Премьера: трейлер «Чистория»</span>
+      </a>
+      <a class="nav-telegram" href="https://t.me/otets_tuk" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 3.6 2.7 11.2c-1.2.5-1.2 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.1-2 4.4 3.2c.8.4 1.4.2 1.6-.7l2.9-13.6c.3-1.2-.4-1.7-1.1-1.7Z"/></svg>
+        Подписаться в Telegram
+      </a>
+    </div>
     <div class="nav-right">
       <ul>
         <li><a href="./index.html" class="active">Главная</a></li>
@@ -851,61 +901,56 @@
     <a href="./about.html">Об авторе</a>
   </div>
 
-  <!-- ===== Обратный отсчёт до премьеры "Чистория" ===== -->
-  <!-- Поднят на первый экран, сразу под шапкой, чтобы таймер был виден
-       без скролла. Добавлена крупная контрастная кнопка Telegram —
-       основной канал подписки, а не мелкая иконка в общем ряду. -->
-  <div class="countdown-wrap">
-    <div class="countdown-card">
-      <div class="countdown-actions">
-        <a class="countdown-cta-telegram" href="https://t.me/otets_tuk" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 3.6 2.7 11.2c-1.2.5-1.2 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.1-2 4.4 3.2c.8.4 1.4.2 1.6-.7l2.9-13.6c.3-1.2-.4-1.7-1.1-1.7Z"/></svg>
-          Подписаться в Telegram
-        </a>
-      </div>
-    </div>
-  </div>
-
   <!-- ===== Hero ===== -->
   <div class="hero-wrap">
-    <div class="hero-card">
+    <!-- Сцена шторки: overflow: hidden обрезает уезжающую обложку,
+         под ней живёт слой с каталогом книг -->
+    <div class="hero-stage" id="heroStage">
+      <div class="hero-card hero-slide">
 
-      <div class="hero-main" role="link" tabindex="0" aria-label="Перейти к роману «Чистория»">
-        <h1 class="sr-only">Городское фэнтези читать онлайн бесплатно — романы Азата Туктарова: «Тёмный Восход», «Чистория» и другие истории</h1>
-        <div class="author-label">
-          <span>Автор</span>
-          Азат Туктаров
+        <div class="hero-main" role="link" tabindex="0" aria-label="Перейти к роману «Чистория»">
+          <h1 class="sr-only">Городское фэнтези читать онлайн бесплатно — романы Азата Туктарова: «Тёмный Восход», «Чистория» и другие истории</h1>
+          <div class="author-label">
+            <span>Автор</span>
+            Азат Туктаров
+          </div>
+
+          <div class="hero-mid-label">Премьера романа</div>
+          <div class="hero-mid-word">Чистория</div>
+
+          <button type="button" class="hero-big-word hero-button">КНИГИ</button>
+
+          <span class="hero-read-hint">Жми, чтобы читать</span>
         </div>
 
-        <div class="hero-mid-label">Премьера романа</div>
-        <div class="hero-mid-word">Чистория</div>
+        <div class="hero-side">
+          <a class="side-panel mono" href="./annotations.html">
+            <img src="./img/svg/pero.svg" alt="">
+            <span class="panel-caption">Аннотации</span>
+          </a>
+          <a class="side-panel accent" href="./blog.html">
+            <img src="./img/svg/fugu1.svg" alt="">
+            <span class="panel-caption">Блог</span>
+          </a>
+        </div>
 
-        <div class="hero-big-word">КНИГИ</div>
-
-        <span class="hero-read-hint">Жми, чтобы читать</span>
       </div>
 
-      <div class="hero-side">
-        <a class="side-panel mono" href="./annotations.html">
-          <img src="./img/svg/pero.svg" alt="">
-          <span class="panel-caption">Аннотации</span>
-        </a>
-        <a class="side-panel accent" href="./blog.html">
-          <img src="./img/svg/fugu1.svg" alt="">
-          <span class="panel-caption">Блог</span>
-        </a>
+      <!-- Слой под обложкой: закладка возврата + существующий каталог.
+           Каталог переехал сюда целиком — loadCatalog работает как раньше. -->
+      <div class="books-underlay" id="booksUnderlay">
+        <div class="underlay-topbar">
+          <button type="button" class="bookmark-tab" id="bookmarkTab" aria-label="Вернуть обложку на место">← Вернуться</button>
+        </div>
+        <section class="catalog" id="catalog">
+          <h2>Все книги</h2>
+          <div class="book-grid" id="bookGrid">
+            <p class="empty-catalog">Загрузка…</p>
+          </div>
+        </section>
       </div>
-
     </div>
   </div>
-
-  <!-- ===== Каталог книг ===== -->
-  <section class="catalog" id="catalog">
-    <h2>Все книги</h2>
-    <div class="book-grid" id="bookGrid">
-      <p class="empty-catalog">Загрузка…</p>
-    </div>
-  </section>
 
   <!-- ===== Футер ===== -->
   <footer class="site-footer">
@@ -952,8 +997,6 @@
     (async function loadCatalog() {
       const grid = document.getElementById('bookGrid');
       try {
-        // Сервер вшивает список книг и случайные обложки прямо в HTML (window.__BOOKLO__);
-        // запросы к API остаются запасным вариантом.
         const pre = window.__BOOKLO__;
         let books;
         if (pre && Array.isArray(pre.books)) {
@@ -968,18 +1011,15 @@
           return;
         }
 
-        // Фотообложки со случайной картинкой при каждой загрузке — по названию книги.
-        // themeClass — необязательный класс для своей цветовой темы текста на обложке.
         const photoCoverConfig = {
           'Тёмный Восход': { folder: 'Tyumny_voshod_card' },
           'Чистория': { folder: 'Chistoriya_card', themeClass: 'cover-cool' },
         };
 
-        // Подгружаем случайную картинку из нужной папки для каждой книги, у которой есть конфиг
         const randomCovers = (pre && pre.covers) ? Object.assign({}, pre.covers) : {};
         await Promise.all(
           Object.entries(photoCoverConfig).map(async ([title, cfg]) => {
-            if (randomCovers[title] || (pre && pre.covers)) return; // уже выбрано сервером
+            if (randomCovers[title] || (pre && pre.covers)) return;
             try {
               const coverRes = await fetch(`/api/covers/${cfg.folder}`);
               if (coverRes.ok) {
@@ -998,14 +1038,6 @@
           const cfg = photoCoverConfig[book.title];
           const randomFile = randomCovers[book.title];
 
-          // Приоритет обложки: 1) случайная картинка из папки (только для
-          // книг со спец-конфигом — сейчас "Тёмный Восход" и "Чистория",
-          // у них заведено много вариантов фото); 2) обычная обложка книги
-          // из поля "Путь к обложке" в admin.html — так оформляется ЛЮБАЯ
-          // книга, включая все будущие, без правки этого кода; 3) если
-          // обложки вовсе нет — просто красивый градиентный фон (уже задан
-          // в CSS по умолчанию для .book-cover) с названием и автором поверх,
-          // тем же единым шаблоном, что и у книг с фото.
           let coverUrl = null;
           if (cfg && randomFile) {
             coverUrl = `./img/covers/${cfg.folder}/${randomFile}`;
@@ -1054,15 +1086,8 @@
     (async function setRandomHeroBackground() {
       const heroMain = document.querySelector('.hero-main');
 
-      // Сервер (см. app.get(['/', '/index.html']) в server.js) уже подобрал
-      // и вшил картинку прямо в HTML — если это так, здесь делать нечего,
-      // иначе получим "мигание" другой случайной картинкой поверх готовой.
       if (heroMain.dataset.heroPreset) return;
 
-      // Какой класс оформления текста ставить для конкретной картинки
-      // (имя файла без расширения -> CSS-класс на .hero-main). Подобрано
-      // вручную по каждой из 6 фотографий в Chistoriya_card: светлые/туманные
-      // кадры — тёмный текст по умолчанию, тёмные/контрастные — белый.
       const heroTextStyles = {
         'walking-light': 'style-white-text',
         'hand-frost-pink': 'style-white-text',
@@ -1076,10 +1101,9 @@
           const random = files[Math.floor(Math.random() * files.length)];
           heroMain.style.backgroundImage = `url('./img/covers/Chistoriya_card/${random}')`;
 
-          // Сбрасываем класс оформления текста от предыдущего фона
           heroMain.classList.remove('style-white-text', 'style-floating');
 
-          const baseName = random.replace(/\.[^/.]+$/, ''); // имя файла без расширения
+          const baseName = random.replace(/\.[^/.]+$/, '');
           const styleClass = heroTextStyles[baseName];
           if (styleClass) {
             heroMain.classList.add(styleClass);
@@ -1087,15 +1111,11 @@
         }
       } catch (err) {
         console.error('Не удалось загрузить случайную картинку фона:', err);
-        // в случае ошибки остаётся фоллбэк-картинка, заданная в CSS
       }
     })();
 
     // Переключение баннера "Премьера: трейлер «Чистория»" в шапке на
-    // "Читать «Чистория» →" в момент премьеры — 10 сентября, 19:00 (МСК).
-    // Раньше это было частью визуального таймера, но сам таймер убрали с
-    // этой страницы — здесь отдельная лёгкая проверка времени, чтобы
-    // переключение баннера продолжало работать само, без вашего участия.
+    // "Трейлер «Чистория»" в момент премьеры — 10 сентября, 19:00 (МСК).
     (function initNavAnnounceSwitch() {
       const target = new Date('2026-09-10T19:00:00+03:00').getTime();
       const navAnnounce = document.getElementById('navAnnounce');
@@ -1113,6 +1133,67 @@
       const intervalId = setInterval(() => {
         if (apply()) clearInterval(intervalId);
       }, 1000 * 30);
+    })();
+
+    // Шторка: клик по кнопке КНИГИ или пункту меню "Книги" — обложка уезжает
+    // вверх и открывает каталог; закладка "Вернуться" и "Главная" — возврат.
+    (function initBooksCurtain() {
+      const stage = document.getElementById('heroStage');
+      const slide = stage ? stage.querySelector('.hero-slide') : null;
+      if (!stage || !slide) { console.warn('Шторка: не найден heroStage'); return; }
+
+      function syncHeight() {
+        stage.style.height = slide.offsetHeight + 'px';
+      }
+      syncHeight();
+      window.addEventListener('resize', syncHeight);
+      window.addEventListener('load', syncHeight);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeight);
+
+      function openCurtain(e) {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation(); // клик не должен провалиться в переход к "Чистории"
+        }
+        stage.classList.add('open');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      function closeCurtain(e) {
+        if (e) e.preventDefault();
+        stage.classList.remove('open');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      const booksBtn = stage.querySelector('.hero-big-word.hero-button');
+      if (booksBtn) {
+        booksBtn.addEventListener('click', openCurtain);
+        booksBtn.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            ev.stopPropagation(); // не даём heroMain перехватить Enter и открыть книгу
+            openCurtain();
+          }
+        });
+      }
+
+      // Все ссылки "Книги" ведут на #catalog — они открывают шторку
+      document.querySelectorAll('a[href="#catalog"]').forEach(el =>
+        el.addEventListener('click', openCurtain)
+      );
+
+      // Закладка возврата
+      const tab = document.getElementById('bookmarkTab');
+      if (tab) tab.addEventListener('click', closeCurtain);
+
+      // "Главная" и логотип опускают обложку, если шторка открыта
+      document.querySelectorAll('a[href="./index.html"], a[href="index.html"]').forEach(el =>
+        el.addEventListener('click', (e) => {
+          if (stage.classList.contains('open')) {
+            e.preventDefault();
+            closeCurtain();
+          }
+        })
+      );
     })();
 
     function escapeHtml(str) {
