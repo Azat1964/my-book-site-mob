@@ -908,7 +908,7 @@
     <div class="hero-stage" id="heroStage">
       <div class="hero-card hero-slide">
 
-        <div class="hero-main" role="link" tabindex="0" aria-label="Перейти к роману «Чистория»">
+        <div class="hero-main" role="link" tabindex="0" aria-label="Перейти к роману «Немая рыбка из чужой реки»">
           <h1 class="sr-only">Городское фэнтези читать онлайн бесплатно — романы Азата Туктарова: «Тёмный Восход», «Чистория» и другие истории</h1>
           <div class="author-label">
             <span>Автор</span>
@@ -916,7 +916,7 @@
           </div>
 
           <div class="hero-mid-label">Премьера романа</div>
-          <div class="hero-mid-word">Чистория</div>
+          <div class="hero-mid-word">Немая рыбка из чужой реки</div>
 
           <button type="button" class="hero-big-word hero-button">КНИГИ</button>
 
@@ -1064,13 +1064,15 @@
       }
     })();
 
-    // Клик по большой панели с центральной картинкой — переход к оглавлению книги "Тёмный Восход"
+    // Клик по большой панели с центральной картинкой — переход к оглавлению
+    // книги «Немая рыбка из чужой реки (nemaya-rubka)»
     (function initHeroLink() {
       const heroMain = document.querySelector('.hero-main');
       if (!heroMain) return;
 
       function goToBook() {
-        window.location.href = './contents.html?book=chistoriya';
+        window.location.href = './contents.html?book=' +
+          encodeURIComponent('немая рыбка в чужой реке (nemaya-rubka)');
       }
 
       heroMain.addEventListener('click', goToBook);
@@ -1153,7 +1155,7 @@
       function openCurtain(e) {
         if (e) {
           e.preventDefault();
-          e.stopPropagation(); // клик не должен провалиться в переход к "Чистории"
+          e.stopPropagation(); // клик не должен провалиться в переход к книге
         }
         stage.classList.add('open');
         window.scrollTo({ top: 0, behavior: 'smooth' });
